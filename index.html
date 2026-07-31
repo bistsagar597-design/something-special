@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffe8ef,#fff8fc);
+}
+
+h2{
+color:#d9487d;
+margin-bottom:25px;
+animation:pulse 1.8s infinite;
+}
+
+.container{
+text-align:center;
+}
+
+.envelope{
+width:260px;
+height:170px;
+position:relative;
+margin:auto;
+cursor:pointer;
+transition:.8s;
+}
+
+.back{
+position:absolute;
+width:100%;
+height:100%;
+background:#ff8db7;
+border-radius:8px;
+}
+
+.front{
+position:absolute;
+width:100%;
+height:85px;
+background:#ff76aa;
+clip-path:polygon(0 0,100% 0,50% 100%);
+transform-origin:top;
+transition:1s;
+z-index:5;
+}
+
+.open .front{
+transform:rotateX(180deg);
+}
+
+.card{
+width:320px;
+max-width:90%;
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+margin:auto;
+display:none;
+animation:slide .6s;
+font-size:20px;
+color:#d9487d;
+line-height:1.6;
+}
+
+button{
+margin-top:20px;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:#ff4d94;
+color:white;
+cursor:pointer;
+font-size:17px;
+}
+
+button:hover{
+background:#ff2678;
+}
+
+@keyframes slide{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes pulse{
+50%{
+opacity:.5;
+}
+}
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:float 7s linear infinite;
+opacity:.5;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+30%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container">
+
+<h2 id="title">💌 Tap the Envelope 💌</h2>
+
+<div class="envelope" id="env">
+<div class="back"></div>
+<div class="front"></div>
+</div>
+
+<div class="card" id="card">
+<p id="text"></p>
+<button onclick="nextCard()">Next ❤️</button>
+</div>
+
+</div>
+
+<script>
+
+const messages=[
+
+"🌷 Every little moment with you became one of my favourite memories.",
+
+"💖 You make ordinary days feel magical just by being in them.",
+
+"🌸 Thankyouuuu to the best and most amazing Girlfriend ever.<br><br>You make my world brighter every single day. ❤️"
+
+];
+
+let index=0;
+
+const env=document.getElementById("env");
+const card=document.getElementById("card");
+const text=document.getElementById("text");
+const title=document.getElementById("title");
+
+env.onclick=function(){
+
+env.classList.add("open");
+
+setTimeout(()=>{
+
+env.style.display="none";
+
+title.style.display="none";
+
+card.style.display="block";
+
+text.innerHTML=messages[0];
+
+},700);
+
+}
+
+function nextCard(){
+
+index++;
+
+if(index<messages.length){
+
+text.innerHTML=messages[index];
+
+}else{
+
+document.querySelector("button").style.display="none";
+
+}
+
+}
+
+for(let i=0;i<20;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💖";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(5+Math.random()*4)+"s";
+
+h.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(h);
+
+}
+
+</script>
+
+</body>
+</html>
